@@ -1,0 +1,19 @@
+{
+  "stations": [
+    {"id":1,"name":"Brasov","platformCount":5},
+    {"id":2,"name":"Ploiesti","platformCount":4},
+    {"id":3,"name":"Bucuresti","platformCount":8}
+  ],
+  "trains": [
+    {"id":"IR1632","stops":[
+      {"stationId":1,"departure":"08:00"},
+      {"stationId":2,"arrival":"09:30","departure":"09:40"},
+      {"stationId":3,"arrival":"10:30"}
+    ]},
+    {"id":"IR1745","stops":[
+      {"stationId":1,"departure":"08:10"},
+      {"stationId":2,"arrival":"09:35","departure":"09:45"},
+      {"stationId":3,"arrival":"10:45"}
+    ]}
+  ]
+}
