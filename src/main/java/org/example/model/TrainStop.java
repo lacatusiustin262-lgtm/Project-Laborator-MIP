@@ -3,61 +3,55 @@ package org.example.model;
 import java.time.LocalTime;
 
 public class TrainStop {
+    private String stationCode;
+    private LocalTime arrivalTime;
+    private LocalTime departureTime;
+    private int platformAssigned;
 
-    private final Station station;
-    private final LocalTime plannedArrival;
-    private final LocalTime plannedDeparture;
+    public TrainStop() {
+    }
 
-    private int delayMinutes;
-
-    public TrainStop(Station station, LocalTime plannedArrival, LocalTime plannedDeparture) {
-        if (station == null) {
-            throw new IllegalArgumentException("Gara este obligatorie!");
+    public TrainStop(String stationCode, LocalTime arrivalTime, LocalTime departureTime, int platformAssigned) {
+        if (stationCode == null || stationCode.isBlank()) {
+            throw new IllegalArgumentException("Codul statiei la oprire este obligatoriu");
         }
-
-        this.station = station;
-        this.plannedArrival = plannedArrival;
-        this.plannedDeparture = plannedDeparture;
-        this.delayMinutes = 0;
-    }
-
-    public Station getStation() {
-        return station;
-    }
-
-    public LocalTime getPlannedArrival() {
-        return plannedArrival;
-    }
-
-    public LocalTime getPlannedDeparture() {
-        return plannedDeparture;
-    }
-
-    public int getDelayMinutes() {
-        return delayMinutes;
-    }
-
-    public LocalTime getEffectiveArrival() {
-        if (plannedArrival == null) {
-            return null;
+        if (arrivalTime == null || departureTime == null) {
+            throw new IllegalArgumentException("Orele de sosire si plecare sunt obligatorii");
         }
-
-        return plannedArrival.plusMinutes(delayMinutes);
+        if (departureTime.isBefore(arrivalTime)) {
+            throw new IllegalArgumentException("Ora de plecare nu poate fi inainte de sosire");
+        }
+        if (platformAssigned <= 0) {
+            throw new IllegalArgumentException("Numarul peronului trebuie sa fie > 0");
+        }
+        this.stationCode = stationCode;
+        this.arrivalTime = arrivalTime;
+        this.departureTime = departureTime;
+        this.platformAssigned = platformAssigned;
     }
 
-    public LocalTime getEffectiveDeparture() {
-        if (plannedDeparture == null) {
-            return null;
+    public void updateSchedule(int delayMinutes) {
+        if (arrivalTime != null) {
+            arrivalTime = arrivalTime.plusMinutes(delayMinutes);
         }
-
-        return plannedDeparture.plusMinutes(delayMinutes);
+        if (departureTime != null) {
+            departureTime = departureTime.plusMinutes(delayMinutes);
+        }
     }
 
-    public void setDelayMinutes(int delayMinutes) {
-        if (delayMinutes < 0) {
-            throw new IllegalArgumentException("Intarzierea nu poate fi negativa!");
-        }
+    public String getStationCode() {
+        return stationCode;
+    }
 
-        this.delayMinutes = delayMinutes;
+    public LocalTime getArrivalTime() {
+        return arrivalTime;
+    }
+
+    public LocalTime getDepartureTime() {
+        return departureTime;
+    }
+
+    public int getPlatformAssigned() {
+        return platformAssigned;
     }
 }

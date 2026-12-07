@@ -1,38 +1,41 @@
 package org.example.model;
 
 public class Station {
-
-    private final int id;
+    private String code;
     private String name;
-    private int platformCount;
+    private int platforms;
 
-    public Station(int id, String name, int platformCount) {
-        if (id <= 0) {
-            throw new IllegalArgumentException("ID invalid");
-        }
-
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Nume invalid");
-        }
-
-        if (platformCount <= 0) {
-            throw new IllegalArgumentException("Numar de linii invalid");
-        }
-
-        this.id = id;
-        this.name = name;
-        this.platformCount = platformCount;
+    public Station() {
     }
 
-    public int getId() {
-        return id;
+    public Station(String code, String name, int platforms) {
+        if (code == null || code.isBlank()) {
+            throw new IllegalArgumentException("Codul statiei este obligatoriu");
+        }
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Numele statiei este obligatoriu");
+        }
+        if (platforms <= 0) {
+            throw new IllegalArgumentException("Numarul de peroane trebuie sa fie > 0");
+        }
+        this.code = code;
+        this.name = name;
+        this.platforms = platforms;
+    }
+
+    public boolean isStationFull(int occupiedPlatforms) {
+        return occupiedPlatforms >= platforms;
+    }
+
+    public String getCode() {
+        return code;
     }
 
     public String getName() {
         return name;
     }
 
-    public int getPlatformCount() {
-        return platformCount;
+    public int getPlatforms() {
+        return platforms;
     }
 }

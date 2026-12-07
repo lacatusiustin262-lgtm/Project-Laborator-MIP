@@ -1,19 +1,42 @@
 {
   "stations": [
-    {"id":1,"name":"Brasov","platformCount":5},
-    {"id":2,"name":"Ploiesti","platformCount":4},
-    {"id":3,"name":"Bucuresti","platformCount":8}
+    { "code": "BUC_NORD", "name": "Bucuresti Nord", "platforms": 2 },
+    { "code": "BV_CENT", "name": "Brasov Central", "platforms": 3 }
   ],
   "trains": [
-    {"id":"IR1632","stops":[
-      {"stationId":1,"departure":"08:00"},
-      {"stationId":2,"arrival":"09:30","departure":"09:40"},
-      {"stationId":3,"arrival":"10:30"}
-    ]},
-    {"id":"IR1745","stops":[
-      {"stationId":1,"departure":"08:10"},
-      {"stationId":2,"arrival":"09:35","departure":"09:45"},
-      {"stationId":3,"arrival":"10:45"}
-    ]}
+    {
+      "id": "IR-1581",
+      "name": "Tren InterRegio 1581",
+      "type": "IR",
+      "delayMinutes": 0,
+      "route": [
+        {
+          "stationCode": "BUC_NORD",
+          "arrivalTime": "08:00:00",
+          "departureTime": "08:15:00",
+          "platformAssigned": 1
+        },
+        {
+          "stationCode": "BV_CENT",
+          "arrivalTime": "10:30:00",
+          "departureTime": "10:40:00",
+          "platformAssigned": 1
+        }
+      ]
+    },
+    {
+      "id": "R-3001",
+      "name": "Tren Regio 3001",
+      "type": "REGIO",
+      "delayMinutes": 10,
+      "route": [
+        {
+          "stationCode": "BUC_NORD",
+          "arrivalTime": "08:05:00",
+          "departureTime": "08:20:00",
+          "platformAssigned": 1
+        }
+      ]
+    }
   ]
 }
