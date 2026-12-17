@@ -185,38 +185,16 @@ public class RailwayRepository {
                     if (stop.getPlatformAssigned() <= 0 || stop.getPlatformAssigned() > st.getPlatforms()) {
                         throw new IllegalArgumentException("Peron/linie invalid (" + stop.getPlatformAssigned() + ") in gara " + st.getCode() + " pentru trenul " + t.getId());
                     }
-
-                    boolean isFirst = (i == 0);
-                    boolean isLast = (i == route.size() - 1);
-
-                    if (isFirst) {
-                        if (stop.getDepartureTime() == null) {
-                            throw new IllegalArgumentException("Prima oprire a trenului " + t.getId() + " trebuie sa aiba ora de plecare");
-                        }
-                        if (prevTime != null && stop.getDepartureTime().isBefore(prevTime)) {
-                            throw new IllegalArgumentException("Succesiune invalida a orarelor la trenul " + t.getId());
-                        }
-                        prevTime = stop.getDepartureTime();
-                    } else if (isLast) {
-                        if (stop.getArrivalTime() == null) {
-                            throw new IllegalArgumentException("Ultima oprire a trenului " + t.getId() + " trebuie sa aiba ora de sosire");
-                        }
-                        if (prevTime != null && stop.getArrivalTime().isBefore(prevTime)) {
-                            throw new IllegalArgumentException("Sosirea in ultima gara este inaintea plecarii anterioare la trenul " + t.getId());
-                        }
-                        prevTime = stop.getArrivalTime();
-                    } else {
-                        if (stop.getArrivalTime() == null || stop.getDepartureTime() == null) {
-                            throw new IllegalArgumentException("Oprirea intermediara " + stop.getStationCode() + " a trenului " + t.getId() + " necesita sosire si plecare");
-                        }
-                        if (stop.getDepartureTime().isBefore(stop.getArrivalTime())) {
-                            throw new IllegalArgumentException("Plecare inainte de sosire la " + stop.getStationCode() + " pentru trenul " + t.getId());
-                        }
-                        if (prevTime != null && stop.getArrivalTime().isBefore(prevTime)) {
-                            throw new IllegalArgumentException("Succesiune invalida a opririlor la trenul " + t.getId());
-                        }
-                        prevTime = stop.getDepartureTime();
+                    if (stop.getArrivalTime() == null || stop.getDepartureTime() == null) {
+                        throw new IllegalArgumentException("Oprirea " + stop.getStationCode() + " a trenului " + t.getId() + " necesita sosire si plecare");
                     }
+                    if (stop.getDepartureTime().isBefore(stop.getArrivalTime())) {
+                        throw new IllegalArgumentException("Plecare inainte de sosire la " + stop.getStationCode() + " pentru trenul " + t.getId());
+                    }
+                    if (prevTime != null && stop.getArrivalTime().isBefore(prevTime)) {
+                        throw new IllegalArgumentException("Succesiune invalida a opririlor la trenul " + t.getId());
+                    }
+                    prevTime = stop.getDepartureTime();
                 }
             }
         }
@@ -400,11 +378,8 @@ public class RailwayRepository {
         ));
 
         for (TrainStop stop : train.getRoute()) {
-            LocalTime refArr = stop.getArrivalTime() != null ? stop.getArrivalTime() : stop.getDepartureTime();
-            LocalTime refDep = stop.getDepartureTime() != null ? stop.getDepartureTime() : stop.getArrivalTime();
-
-            var arr = scheduleCalculator.computeEffectiveTime(refArr, totalDelay, clampToEndOfDay);
-            var dep = scheduleCalculator.computeEffectiveTime(refDep, totalDelay, clampToEndOfDay);
+            var arr = scheduleCalculator.computeEffectiveTime(stop.getArrivalTime(), totalDelay, clampToEndOfDay);
+            var dep = scheduleCalculator.computeEffectiveTime(stop.getDepartureTime(), totalDelay, clampToEndOfDay);
 
             if (arr.crossesMidnight() || dep.crossesMidnight()) {
                 warnings.add("Limita zilei calendaristice (23:59) atinsa la trenul " + train.getId() +
@@ -570,13 +545,11 @@ public class RailwayRepository {
     }
 
     private LocalTime effectiveArrival(Train train, TrainStop stop) {
-        LocalTime ref = stop.getArrivalTime() != null ? stop.getArrivalTime() : stop.getDepartureTime();
-        return scheduleCalculator.computeEffectiveTime(ref, train.getDelayMinutes(), true).effectiveTime();
+        return scheduleCalculator.computeEffectiveTime(stop.getArrivalTime(), train.getDelayMinutes(), true).effectiveTime();
     }
 
     private LocalTime effectiveDeparture(Train train, TrainStop stop) {
-        LocalTime ref = stop.getDepartureTime() != null ? stop.getDepartureTime() : stop.getArrivalTime();
-        return scheduleCalculator.computeEffectiveTime(ref, train.getDelayMinutes(), true).effectiveTime();
+        return scheduleCalculator.computeEffectiveTime(stop.getDepartureTime(), train.getDelayMinutes(), true).effectiveTime();
     }
 
     private boolean intervalsOverlap(LocalTime aStart, LocalTime aEnd, LocalTime bStart, LocalTime bEnd) {

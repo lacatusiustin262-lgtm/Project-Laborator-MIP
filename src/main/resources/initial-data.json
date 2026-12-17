@@ -12,14 +12,14 @@
       "route": [
         {
           "stationCode": "BUC_NORD",
-          "arrivalTime": null,
+          "arrivalTime": "08:15:00",
           "departureTime": "08:15:00",
           "platformAssigned": 1
         },
         {
           "stationCode": "BV_CENT",
           "arrivalTime": "10:30:00",
-          "departureTime": null,
+          "departureTime": "10:30:00",
           "platformAssigned": 1
         }
       ]
@@ -32,14 +32,14 @@
       "route": [
         {
           "stationCode": "BUC_NORD",
-          "arrivalTime": null,
+          "arrivalTime": "08:30:00",
           "departureTime": "08:30:00",
           "platformAssigned": 2
         },
         {
           "stationCode": "BV_CENT",
           "arrivalTime": "11:00:00",
-          "departureTime": null,
+          "departureTime": "11:00:00",
           "platformAssigned": 2
         }
       ]
