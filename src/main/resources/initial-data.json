@@ -12,14 +12,14 @@
       "route": [
         {
           "stationCode": "BUC_NORD",
-          "arrivalTime": "08:00:00",
+          "arrivalTime": null,
           "departureTime": "08:15:00",
           "platformAssigned": 1
         },
         {
           "stationCode": "BV_CENT",
           "arrivalTime": "10:30:00",
-          "departureTime": "10:40:00",
+          "departureTime": null,
           "platformAssigned": 1
         }
       ]
@@ -28,13 +28,19 @@
       "id": "R-3001",
       "name": "Tren Regio 3001",
       "type": "REGIO",
-      "delayMinutes": 10,
+      "delayMinutes": 0,
       "route": [
         {
           "stationCode": "BUC_NORD",
-          "arrivalTime": "08:05:00",
-          "departureTime": "08:20:00",
-          "platformAssigned": 1
+          "arrivalTime": null,
+          "departureTime": "08:30:00",
+          "platformAssigned": 2
+        },
+        {
+          "stationCode": "BV_CENT",
+          "arrivalTime": "11:00:00",
+          "departureTime": null,
+          "platformAssigned": 2
         }
       ]
     }

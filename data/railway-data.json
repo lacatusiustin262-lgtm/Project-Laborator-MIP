@@ -1,0 +1,39 @@
+{
+  "stations" : [ {
+    "code" : "BUC_NORD",
+    "name" : "Bucuresti Nord",
+    "platforms" : 2
+  }, {
+    "code" : "BV_CENT",
+    "name" : "Brasov Central",
+    "platforms" : 3
+  } ],
+  "trains" : [ {
+    "id" : "IR-1581",
+    "name" : "Tren InterRegio 1581",
+    "type" : "IR",
+    "delayMinutes" : 10,
+    "route" : [ {
+      "stationCode" : "BUC_NORD",
+      "arrivalTime" : "08:10:00",
+      "departureTime" : "08:25:00",
+      "platformAssigned" : 1
+    }, {
+      "stationCode" : "BV_CENT",
+      "arrivalTime" : "10:40:00",
+      "departureTime" : "10:50:00",
+      "platformAssigned" : 1
+    } ]
+  }, {
+    "id" : "R-3001",
+    "name" : "Tren Regio 3001",
+    "type" : "REGIO",
+    "delayMinutes" : 10,
+    "route" : [ {
+      "stationCode" : "BUC_NORD",
+      "arrivalTime" : "08:05:00",
+      "departureTime" : "08:20:00",
+      "platformAssigned" : 1
+    } ]
+  } ]
+}
